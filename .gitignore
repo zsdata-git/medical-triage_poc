@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environnement virtuel
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Données originales et intermédiaires
+data/raw/*
+!data/raw/.gitkeep
+
+data/interim/*
+!data/interim/.gitkeep
+
+# Données finales : publication après audit
+data/processed/**/*.jsonl
+data/processed/**/*.parquet
+data/evaluation/**/*.jsonl
+data/evaluation/**/*.parquet
+
+# Modèles et checkpoints
+models/*
+!models/.gitkeep
+*.safetensors
+*.bin
+*.pt
+*.pth
+checkpoint-*/
+
+# Archives
+*.zip
+*.tar.gz
+
+# MLflow
+mlruns/
+mlartifacts/
+mlflow.db*
+
+# Prédictions individuelles
+reports/**/triage_predictions.csv
+
+# Système
+.DS_Store
+Thumbs.db
