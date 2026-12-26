@@ -1,4 +1,4 @@
-# Clinical Triage LLM
+# Medical Triage POC — CHSA
 
 ## Présentation du projet
 
