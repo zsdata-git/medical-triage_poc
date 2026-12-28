@@ -1,0 +1,15 @@
+{
+    "version": "1.0",
+    "strategies": {
+        "MediQAl": "clinical_case_extraction",
+        "FrenchMedMCQA": "clinical_case_adaptation",
+        "MedQuAD": "synthetic_clinical_case",
+        "UltraMedical-Preference": "preference_adaptation"
+    },
+    "instructions": {
+        "MediQAl": "Extract a clinical triage scenario from the original case. Retain symptoms, medical history and vital signs available at the time of triage. Exclude subsequent examination results, confirmed diagnoses, treatments and clinical outcomes that were not yet known at that time. Do not invent missing patient information.",
+        "FrenchMedMCQA": "Adapt the medical question into a relevant clinical triage scenario when possible. Clearly distinguish source information from synthetic information. Reject questions that cannot support a meaningful triage scenario.",
+        "MedQuAD": "Create a fictional clinical scenario grounded in the medical information provided. Use clinically coherent symptoms and circumstances. Do not assign an urgency level solely from the name of a disease. Reject examples that do not provide sufficient relevant information.",
+        "UltraMedical-Preference": "Assess whether the preference pair can be adapted to medical triage. Both responses must address the same clinical scenario. The preferred response should be more appropriate in terms of clinical relevance, urgency assessment and patient safety. Do not assume the original preferred response is clinically correct. Reject unsuitable or ambiguous preference pairs."
+    }
+}

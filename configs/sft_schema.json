@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "ClinicalMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_config": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Config"
+        },
+        "language": {
+          "enum": [
+            "fr",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "medical_subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Medical Subject"
+        },
+        "symptoms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Symptoms",
+          "type": "array"
+        },
+        "medical_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Medical History",
+          "type": "array"
+        },
+        "vital_signs": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Vital Signs",
+          "type": "object"
+        },
+        "emergency_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "urgence_maximale",
+                "urgence_moderee",
+                "urgence_differee"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Emergency Level"
+        },
+        "requires_clarification": {
+          "title": "Requires Clarification",
+          "type": "boolean"
+        },
+        "confidence_level": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence Level",
+          "type": "string"
+        },
+        "annotation_method": {
+          "enum": [
+            "original",
+            "llm",
+            "human",
+            "hybrid"
+          ],
+          "title": "Annotation Method",
+          "type": "string"
+        },
+        "annotation_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotation Model"
+        },
+        "is_synthetic": {
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "clinical_reviewed": {
+          "default": false,
+          "title": "Clinical Reviewed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source",
+        "source_id",
+        "language",
+        "emergency_level",
+        "requires_clarification",
+        "confidence_level",
+        "annotation_method",
+        "is_synthetic"
+      ],
+      "title": "ClinicalMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "instruction": {
+      "minLength": 1,
+      "title": "Instruction",
+      "type": "string"
+    },
+    "input": {
+      "minLength": 1,
+      "title": "Input",
+      "type": "string"
+    },
+    "output": {
+      "minLength": 1,
+      "title": "Output",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/ClinicalMetadata"
+    }
+  },
+  "required": [
+    "id",
+    "instruction",
+    "input",
+    "output",
+    "metadata"
+  ],
+  "title": "SFTExample",
+  "type": "object"
+}

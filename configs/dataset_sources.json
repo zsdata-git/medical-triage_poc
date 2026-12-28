@@ -1,0 +1,78 @@
+{
+    "mediqal": {
+        "huggingface_id": "ANR-MALADES/MediQAl",
+        "language": "fr",
+        "usage": "SFT",
+        "revision": "5af34948a74c7b8807c476204a21149ffb00ea2c",
+        "license_hf": "cc-by-4.0",
+        "configs": [
+            "mcqu",
+            "mcqm",
+            "oeq"
+        ],
+        "splits": {
+            "mcqu": [
+                "train",
+                "validation",
+                "test"
+            ],
+            "mcqm": [
+                "train",
+                "validation",
+                "test"
+            ],
+            "oeq": [
+                "test"
+            ]
+        }
+    },
+    "frenchmedmcqa": {
+        "huggingface_id": "nthngdy/frenchmedmcqa",
+        "language": "fr",
+        "usage": "SFT",
+        "revision": "6195120803580d171cbf2172c0beac03f21d14fb",
+        "license_hf": null,
+        "configs": [
+            "default"
+        ],
+        "splits": {
+            "default": [
+                "train",
+                "validation",
+                "test"
+            ]
+        }
+    },
+    "medquad": {
+        "huggingface_id": "keivalya/MedQuad-MedicalQnADataset",
+        "language": "en",
+        "usage": "SFT",
+        "revision": "5b0961fbaa6d7f9c344c5d59c29943fb900c2eca",
+        "license_hf": null,
+        "configs": [
+            "default"
+        ],
+        "splits": {
+            "default": [
+                "train"
+            ]
+        }
+    },
+    "ultramedical": {
+        "huggingface_id": "TsinghuaC3I/UltraMedical-Preference",
+        "language": "en",
+        "usage": "DPO",
+        "revision": "761eb7935310ba662a96d93c5af342e5269d5759",
+        "license_hf": "mit",
+        "configs": [
+            "default"
+        ],
+        "splits": {
+            "default": [
+                "train",
+                "validation",
+                "test"
+            ]
+        }
+    }
+}

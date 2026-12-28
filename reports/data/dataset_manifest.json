@@ -1,0 +1,67 @@
+{
+    "dataset_version": "1.0.0",
+    "created_at": "2026-12-28T11:44:51.501729+00:00",
+    "random_seed": 42,
+    "files": [
+        {
+            "path": "data/processed/sft/sft_full.jsonl",
+            "records": 4738,
+            "size_bytes": 9402472,
+            "sha256": "050881f9db70887785bb01c01e40c6aca403b458b69e2b27e5527566c1664895"
+        },
+        {
+            "path": "data/processed/sft/sft_train.jsonl",
+            "records": 3790,
+            "size_bytes": 7527228,
+            "sha256": "4ea12f76f27a320df1b812370225e46db8539fba7c8a1b5fe6a4b5473c75048a"
+        },
+        {
+            "path": "data/processed/sft/sft_validation.jsonl",
+            "records": 474,
+            "size_bytes": 933025,
+            "sha256": "189c2e4fce4331238a3e5a52f0500cfa25b68e9515c9f82e15918e90c1e758de"
+        },
+        {
+            "path": "data/processed/sft/sft_test.jsonl",
+            "records": 474,
+            "size_bytes": 942219,
+            "sha256": "02d0b536d55d421eeb2321dc040e72244c55affb9bbc1276b2e99ef2d2741bf7"
+        },
+        {
+            "path": "data/processed/sft/sft_metadata.jsonl",
+            "records": 4738,
+            "size_bytes": 1609123,
+            "sha256": "a3fb86fa40133734f5ec6991efcbab6121e7aa92811db9239f325ab13dabd93b"
+        },
+        {
+            "path": "data/processed/dpo/dpo_full.jsonl",
+            "records": 1752,
+            "size_bytes": 10239261,
+            "sha256": "8bdd9927fb30d93039e8bb4b1227e0135c692ec46401fe7f0496045d0fa62c96"
+        },
+        {
+            "path": "data/processed/dpo/dpo_train.jsonl",
+            "records": 1401,
+            "size_bytes": 8165852,
+            "sha256": "33b72bf4d74e1ba3d74fb8fbbb903110e3b22b23762fadfe5701041eab49bc4b"
+        },
+        {
+            "path": "data/processed/dpo/dpo_validation.jsonl",
+            "records": 175,
+            "size_bytes": 1034788,
+            "sha256": "26626084c559bb56af2dc83cf50bb1068614b60c382409d11dbdee420c59551b"
+        },
+        {
+            "path": "data/processed/dpo/dpo_test.jsonl",
+            "records": 176,
+            "size_bytes": 1038621,
+            "sha256": "7c6c118fc2d47be62c36ef008e64e4e63a6403a491de2a41a41302965dbacbbb"
+        },
+        {
+            "path": "data/processed/evaluation/evaluation_cases.jsonl",
+            "records": 24,
+            "size_bytes": 11119,
+            "sha256": "bb93c60c12adaa326fac9a5fab91be60678e92fad7be6fbd52a23e6a17c3b794"
+        }
+    ]
+}

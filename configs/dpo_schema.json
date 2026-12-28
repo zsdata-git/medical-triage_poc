@@ -1,0 +1,236 @@
+{
+  "$defs": {
+    "DPOMetadata": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "source_config": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Config"
+        },
+        "language": {
+          "enum": [
+            "fr",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "medical_subject": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Medical Subject"
+        },
+        "symptoms": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Symptoms",
+          "type": "array"
+        },
+        "medical_history": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Medical History",
+          "type": "array"
+        },
+        "vital_signs": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Vital Signs",
+          "type": "object"
+        },
+        "emergency_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "urgence_maximale",
+                "urgence_moderee",
+                "urgence_differee"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Emergency Level"
+        },
+        "requires_clarification": {
+          "title": "Requires Clarification",
+          "type": "boolean"
+        },
+        "confidence_level": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence Level",
+          "type": "string"
+        },
+        "annotation_method": {
+          "enum": [
+            "original",
+            "llm",
+            "human",
+            "hybrid"
+          ],
+          "title": "Annotation Method",
+          "type": "string"
+        },
+        "annotation_model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotation Model"
+        },
+        "is_synthetic": {
+          "title": "Is Synthetic",
+          "type": "boolean"
+        },
+        "clinical_reviewed": {
+          "default": false,
+          "title": "Clinical Reviewed",
+          "type": "boolean"
+        },
+        "label_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "easy",
+                "hard",
+                "length"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label Type"
+        },
+        "preference_reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Preference Reason"
+        },
+        "preference_method": {
+          "enum": [
+            "original",
+            "llm",
+            "human",
+            "hybrid"
+          ],
+          "title": "Preference Method",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "source_id",
+        "language",
+        "emergency_level",
+        "requires_clarification",
+        "confidence_level",
+        "annotation_method",
+        "is_synthetic",
+        "preference_method"
+      ],
+      "title": "DPOMetadata",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "instruction": {
+      "minLength": 1,
+      "title": "Instruction",
+      "type": "string"
+    },
+    "input": {
+      "minLength": 1,
+      "title": "Input",
+      "type": "string"
+    },
+    "chosen": {
+      "minLength": 1,
+      "title": "Chosen",
+      "type": "string"
+    },
+    "rejected": {
+      "minLength": 1,
+      "title": "Rejected",
+      "type": "string"
+    },
+    "metadata": {
+      "$ref": "#/$defs/DPOMetadata"
+    }
+  },
+  "required": [
+    "id",
+    "instruction",
+    "input",
+    "chosen",
+    "rejected",
+    "metadata"
+  ],
+  "title": "DPOExample",
+  "type": "object"
+}

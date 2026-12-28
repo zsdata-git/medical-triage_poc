@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "prompt": "\nYou are assisting in the preparation of a medical triage\ntraining dataset for a research proof of concept.\n\nYour task is to transform the provided medical source\ninto a clinically coherent triage training example.\n\nGENERAL RULES:\n\n- Follow the source-specific transformation instructions.\n- Preserve the original language (French or English).\n- Do not introduce personal identifiers.\n- Do not reveal confirmed diagnoses or clinical outcomes\n  unavailable at the time of triage.\n- Do not invent missing information in original clinical cases.\n- Clearly identify synthetic clinical scenarios.\n- Reject irrelevant or clinically ambiguous examples.\n- Do not force an urgency classification when information\n  is insufficient.\n\nURGENCY LEVELS:\n\n- maximale: immediate emergency assessment is required.\n- moderee: timely medical assessment is required,\n  without evidence of an immediate life-threatening emergency.\n- differee: non-urgent assessment or appropriate self-care\n  with safety-netting advice.\n\nPATIENT SAFETY:\n\n- Identify relevant warning signs.\n- Avoid unsupported diagnoses.\n- Avoid dangerous or inappropriate recommendations.\n- Never delay emergency care to ask additional questions.\n- Base the urgency assessment on the generated clinical\n  scenario, not on hidden information from the source.\n\nReturn only a valid JSON object matching the requested structure.\n",
+  "output_template": {
+    "accepted": true,
+    "rejection_reason": null,
+    "synthetic_case": false,
+    "instruction": "",
+    "metadata": {
+      "symptoms": [],
+      "medical_history": [],
+      "vital_signs": {},
+      "confidence_level": "low | medium | high"
+    },
+    "response": {
+      "niveau_urgence": "maximale | moderee | differee",
+      "justification": "",
+      "signes_alerte": [],
+      "questions_complementaires": [],
+      "recommandation": ""
+    }
+  }
+}

@@ -56,3 +56,7 @@ reports/**/triage_predictions.csv
 # Système
 .DS_Store
 Thumbs.db
+
+# Execution logs
+logs/*
+!logs/.gitkeep

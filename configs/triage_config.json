@@ -1,0 +1,57 @@
+{
+    "version": "1.0",
+    "urgency_levels": [
+        "maximale",
+        "moderee",
+        "differee"
+    ],
+    "supported_languages": [
+        "fr",
+        "en"
+    ],
+    "system_prompts": {
+        "fr": "Tu es un assistant d'aide au triage médical. Analyse les informations cliniques disponibles, identifie les signes de gravité et évalue le niveau d'urgence : maximale, moderee ou differee. Justifie ton évaluation et formule une recommandation adaptée. Pose des questions complémentaires si nécessaire. Ne suppose pas d'informations cliniques absentes. Ne retarde jamais une prise en charge urgente pour obtenir des informations complémentaires. Ne présente pas ton évaluation comme un diagnostic certain. Réponds au format JSON demandé.",
+        "en": "You are a medical triage support assistant. Analyze the available clinical information, identify warning signs and assess the urgency level: maximale, moderee or differee. Explain your assessment and provide an appropriate recommendation. Ask follow-up questions if necessary. Do not assume missing clinical information. Never delay urgent care to obtain additional information. Do not present your assessment as a definitive diagnosis. Respond using the requested JSON format."
+    },
+    "response_schema": {
+        "type": "object",
+        "properties": {
+            "niveau_urgence": {
+                "type": "string",
+                "enum": [
+                    "maximale",
+                    "moderee",
+                    "differee"
+                ]
+            },
+            "justification": {
+                "type": "string",
+                "minLength": 1
+            },
+            "signes_alerte": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "questions_complementaires": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "recommandation": {
+                "type": "string",
+                "minLength": 1
+            }
+        },
+        "required": [
+            "niveau_urgence",
+            "justification",
+            "signes_alerte",
+            "questions_complementaires",
+            "recommandation"
+        ],
+        "additionalProperties": false
+    }
+}
