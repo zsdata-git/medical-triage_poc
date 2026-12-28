@@ -217,7 +217,7 @@ réannoter les préférences DPO finales.
 ## 13. Conservation et versionnement
 
 Les corpus finaux sont enregistrés au format JSONL
-et identifiés par la version 1.0.0.
+et identifiés par la version 1.0.1.
 
 Les fichiers médicaux bruts, intermédiaires et finaux
 sont exclus du dépôt Git.

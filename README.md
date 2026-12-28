@@ -55,10 +55,10 @@ L'objectif est d'étudier la capacité d'un modèle de langage à analyser des s
 
 | Corpus | Train | Validation | Test | Évaluation | Total |
 |---|---:|---:|---:|---:|---:|
-| SFT | 3790 | 474 | 474 | — | 4738 |
-| DPO | 1401 | 175 | 176 | — | 1752 |
-| Évaluation synthétique | — | — | — | 24 | 24 |
-| Total | 5191 | 649 | 650 | 24 | 6514 |
+| SFT | 3 790 | 474 | 474 | 0 | 4 738 |
+| DPO | 1 413 | 164 | 175 | 0 | 1 752 |
+| Évaluation | 0 | 0 | 0 | 24 | 24 |
+| **Total** | **5 203** | **638** | **649** | **24** | **6 514** |
 
 ### Corpus SFT
 
@@ -89,6 +89,7 @@ Il est réservé à l'évaluation comparative du modèle de base, du modèle apr
 ### Versionnement
 
 Version initiale des corpus : `1.0.0`.
+Version actuelle : `1.0.1`.
 
 Les fichiers médicaux sont conservés localement. Le manifeste enregistre leurs volumes, leurs tailles et leurs empreintes SHA-256.
 

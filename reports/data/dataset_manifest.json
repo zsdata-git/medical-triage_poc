@@ -1,6 +1,6 @@
 {
-    "dataset_version": "1.0.0",
-    "created_at": "2026-12-28T11:44:51.501729+00:00",
+    "dataset_version": "1.0.1",
+    "created_at": "2026-12-28T16:46:55.115354+00:00",
     "random_seed": 42,
     "files": [
         {
@@ -41,21 +41,21 @@
         },
         {
             "path": "data/processed/dpo/dpo_train.jsonl",
-            "records": 1401,
-            "size_bytes": 8165852,
-            "sha256": "33b72bf4d74e1ba3d74fb8fbbb903110e3b22b23762fadfe5701041eab49bc4b"
+            "records": 1413,
+            "size_bytes": 8283300,
+            "sha256": "66a2ff74357e57d6cd8ba9fb8be67551fada24453137102a3ca6ea2a9f3acfee"
         },
         {
             "path": "data/processed/dpo/dpo_validation.jsonl",
-            "records": 175,
-            "size_bytes": 1034788,
-            "sha256": "26626084c559bb56af2dc83cf50bb1068614b60c382409d11dbdee420c59551b"
+            "records": 164,
+            "size_bytes": 935051,
+            "sha256": "d27aacc18a6b241ea4b38a540799aafb07eebacf07c9d74e1c1ac1a925d86966"
         },
         {
             "path": "data/processed/dpo/dpo_test.jsonl",
-            "records": 176,
-            "size_bytes": 1038621,
-            "sha256": "7c6c118fc2d47be62c36ef008e64e4e63a6403a491de2a41a41302965dbacbbb"
+            "records": 175,
+            "size_bytes": 1020910,
+            "sha256": "95c721e1f43fd95dc1c06ea5173418895ee36fc175cac68347feb3731b24facc"
         },
         {
             "path": "data/processed/evaluation/evaluation_cases.jsonl",

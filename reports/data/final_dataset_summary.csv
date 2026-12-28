@@ -1,5 +1,5 @@
 corpus,train,validation,test,evaluation,total
 SFT,3790,474,474,0,4738
-DPO,1401,175,176,0,1752
+DPO,1413,164,175,0,1752
 Evaluation,0,0,0,24,24
-TOTAL,5191,649,650,24,6514
+TOTAL,5203,638,649,24,6514
