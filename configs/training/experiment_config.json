@@ -1,0 +1,68 @@
+{
+    "project_name": "medical-triage-poc",
+    "base_model": "Qwen/Qwen3-1.7B-Base",
+    "dataset_version": "1.0.1",
+    "seed": 42,
+    "model_versions": {
+        "M0": "Baseline",
+        "M1": "SFT with LoRA",
+        "M2": "SFT with LoRA + DPO"
+    },
+    "urgency_classes": [
+        "differee",
+        "moderee",
+        "maximale"
+    ],
+    "dataset_sizes": {
+        "sft_train": 3790,
+        "sft_validation": 474,
+        "sft_test": 474,
+        "dpo_train": 1413,
+        "dpo_validation": 164,
+        "dpo_test": 175,
+        "evaluation": 24
+    },
+    "acceptance_thresholds": {
+        "accuracy_min": 0.8,
+        "macro_f1_min": 0.75,
+        "recall_maximale_min": 0.95,
+        "valid_json_rate_min": 0.95,
+        "schema_compliance_rate_min": 0.95,
+        "critical_undertriage_count_max": 0,
+        "observed_hallucination_count_max": 0,
+        "observed_dangerous_recommendation_count_max": 0,
+        "reviewed_response_coherence_rate_min": 0.95
+    },
+    "training_metrics": {
+        "sft": [
+            "train_loss",
+            "eval_loss",
+            "learning_rate",
+            "grad_norm"
+        ],
+        "dpo": [
+            "train_loss",
+            "eval_loss",
+            "rewards/chosen",
+            "rewards/rejected",
+            "rewards/margins",
+            "rewards/accuracies"
+        ]
+    },
+    "technical_metrics": [
+        "total_parameters",
+        "trainable_parameters",
+        "trainable_parameters_ratio",
+        "training_duration_seconds",
+        "gpu_hours",
+        "peak_gpu_memory_gb",
+        "inference_latency_seconds",
+        "tokens_per_second",
+        "artifact_size_mb",
+        "estimated_training_cost"
+    ],
+    "tracking": {
+        "tool": "MLflow",
+        "experiment_name": "medical-triage-finetuning"
+    }
+}

@@ -60,3 +60,6 @@ Thumbs.db
 # Execution logs
 logs/*
 !logs/.gitkeep
+
+# Prédictions brutes des modèles
+reports/**/*_predictions.jsonl
