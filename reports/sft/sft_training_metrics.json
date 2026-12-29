@@ -1,0 +1,15 @@
+{
+    "train_runtime": 4193.1329,
+    "train_samples_per_second": 1.808,
+    "train_steps_per_second": 0.113,
+    "total_flos": 5.268189477806899e+16,
+    "train_loss": 0.6861031442754882,
+    "epoch": 2.0,
+    "model_version": "M1",
+    "training_method": "SFT-QLoRA",
+    "duration_seconds": 4194.8698210620005,
+    "peak_gpu_memory_gb": 8.827210903167725,
+    "best_checkpoint": "/kaggle/working/models/sft/checkpoint-474",
+    "best_validation_loss": 0.6274790167808533,
+    "global_step": 474
+}
