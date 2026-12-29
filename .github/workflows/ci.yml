@@ -1,0 +1,68 @@
+name: Medical Triage API - CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install API dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-api.txt
+          pip install pytest
+
+      - name: Run automated tests
+        run: |
+          python -m pytest tests/test_api.py -v
+
+      - name: Build Docker image
+        run: |
+          docker build -t medical-triage-api:ci .
+
+      - name: Start Docker container
+        run: |
+          docker run -d \
+            --name medical-triage-ci \
+            -e TRIAGE_API_KEY=ci-test-key \
+            -p 127.0.0.1:8000:8000 \
+            medical-triage-api:ci
+
+      - name: Test container health
+        run: |
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/health; then
+              echo "Container health check passed"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          echo "Container health check failed"
+          exit 1
+
+      - name: Display container logs
+        if: always()
+        run: docker logs medical-triage-ci || true
+
+      - name: Clean up container
+        if: always()
+        run: docker rm -f medical-triage-ci || true
