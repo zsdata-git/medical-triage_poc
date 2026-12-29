@@ -1,0 +1,16 @@
+{
+    "train_runtime": 2357.6146,
+    "train_samples_per_second": 0.599,
+    "train_steps_per_second": 0.038,
+    "total_flos": 1.75817743822848e+16,
+    "train_loss": 0.5974079624990399,
+    "epoch": 1.0,
+    "duration_seconds": 2359.562986830999,
+    "peak_gpu_memory_gb": 4.188946723937988,
+    "best_checkpoint": "/kaggle/working/models/dpo/checkpoints/checkpoint-89",
+    "best_eval_loss": 0.5647093653678894,
+    "modified_policy_tensors": 392,
+    "unchanged_reference_tensors": 392,
+    "max_policy_difference": 0.00023044459521770477,
+    "reference_unchanged": true
+}

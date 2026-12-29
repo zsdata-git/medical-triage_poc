@@ -1,0 +1,2 @@
+evaluated_examples,accuracy,macro_f1,recall_maximale,valid_json_rate,schema_compliance_rate,invalid_prediction_rate,undertriage_rate,overtriage_rate,critical_undertriage_count,mean_latency_seconds,mean_tokens_per_second
+474,0.8839662447257384,0.7337775509522696,0.9112149532710281,1.0,1.0,0.0,0.046413502109704644,0.06962025316455696,0,3.3195717299578056,63.045970464135024
