@@ -1,0 +1,3 @@
+stage,model,training_examples,optimizer_steps,epochs,training_seconds,peak_gpu_memory_gb,samples_per_second,gpu_cost_eur,training_minutes,training_hours
+SFT,M1,3790,474,2.0,4193.1329,8.827210903167725,1.808,0.0,69.88554833333333,1.1647591388888887
+DPO,M2,1413,89,1.0,2357.6146,4.188946723937988,0.599,0.0,39.29357666666667,0.6548929444444445

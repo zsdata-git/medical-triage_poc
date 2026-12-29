@@ -1,0 +1,11 @@
+model,criterion,threshold,observed,passed
+M1,accuracy,0.8,0.8713080168776371,True
+M1,macro_f1,0.75,0.6705509313148087,False
+M1,recall_maximale,0.95,0.8732394366197183,False
+M1,schema_compliance,0.95,1.0,True
+M1,maximale_to_differee,0.0,0.0,True
+M2,accuracy,0.8,0.8713080168776371,True
+M2,macro_f1,0.75,0.6705509313148087,False
+M2,recall_maximale,0.95,0.8732394366197183,False
+M2,schema_compliance,0.95,1.0,True
+M2,maximale_to_differee,0.0,0.0,True

@@ -1,0 +1,8 @@
+filename,records_match,size_match,sha256_match
+sft_train.jsonl,True,True,True
+sft_validation.jsonl,True,True,True
+sft_test.jsonl,True,True,True
+dpo_train.jsonl,True,True,True
+dpo_validation.jsonl,True,True,True
+dpo_test.jsonl,True,True,True
+evaluation_cases.jsonl,True,True,True

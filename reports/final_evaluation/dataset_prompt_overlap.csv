@@ -1,0 +1,22 @@
+partition_a,partition_b,common_prompts
+SFT train,SFT validation,0
+SFT train,SFT test,0
+SFT train,DPO train,0
+SFT train,DPO validation,0
+SFT train,DPO test,0
+SFT train,Évaluation indépendante,0
+SFT validation,SFT test,0
+SFT validation,DPO train,0
+SFT validation,DPO validation,0
+SFT validation,DPO test,0
+SFT validation,Évaluation indépendante,0
+SFT test,DPO train,0
+SFT test,DPO validation,0
+SFT test,DPO test,0
+SFT test,Évaluation indépendante,0
+DPO train,DPO validation,0
+DPO train,DPO test,0
+DPO train,Évaluation indépendante,0
+DPO validation,DPO test,0
+DPO validation,Évaluation indépendante,0
+DPO test,Évaluation indépendante,0

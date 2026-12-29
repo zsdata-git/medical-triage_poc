@@ -1,0 +1,5 @@
+stage,provider,cost_eur,cost_basis
+Annotation SFT,Mistral API,40.28,Consommation affichée
+Entraînement SFT,Kaggle,0.0,Quota gratuit
+Entraînement DPO,Kaggle,0.0,Quota gratuit
+Évaluation des modèles,Kaggle,0.0,Quota gratuit

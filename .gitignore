@@ -63,3 +63,9 @@ logs/*
 
 # Prédictions brutes des modèles
 reports/**/*_predictions.jsonl
+
+# Individual evaluation results
+reports/**/*_predictions.jsonl
+reports/**/*_qualitative_review.jsonl
+reports/**/*_test_scores.csv
+reports/**/*_test_rewards.csv
