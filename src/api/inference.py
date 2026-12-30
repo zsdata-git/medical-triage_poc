@@ -5,7 +5,7 @@ import os
 import httpx
 from dotenv import load_dotenv
 
-from src.api.config import SYSTEM_PROMPTS
+from src.api.config import format_prompt
 
 load_dotenv()
 
@@ -23,7 +23,7 @@ class VLLMClient:
 
         self.model = os.getenv(
             "VLLM_MODEL",
-            "medical-triage",
+            os.getenv("MODEL_NAME", "medical-triage"),
         )
 
         self.api_key = os.getenv("VLLM_API_KEY", "")
@@ -42,16 +42,7 @@ class VLLMClient:
 
         payload = {
             "model": self.model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": SYSTEM_PROMPTS[language],
-                },
-                {
-                    "role": "user",
-                    "content": instruction,
-                },
-            ],
+            "prompt": format_prompt(instruction),
             "temperature": 0.0,
             "max_tokens": 512,
         }
@@ -62,7 +53,7 @@ class VLLMClient:
             ) as client:
 
                 response = await client.post(
-                    f"{self.base_url}/chat/completions",
+                    f"{self.base_url}/completions",
                     json=payload,
                     headers=headers,
                 )
@@ -70,14 +61,22 @@ class VLLMClient:
                 response.raise_for_status()
 
                 result = response.json()
-                content = result["choices"][0]["message"]["content"]
+                content = result["choices"][0]["text"]
 
                 if not isinstance(content, str) or not content.strip():
-                    raise InferenceError("Réponse du modèle vide ou invalide.")
+                    raise InferenceError(
+                        "Réponse du modèle vide ou invalide."
+                    )
 
                 return content
 
-        except (httpx.HTTPError, KeyError, IndexError, ValueError, TypeError) as exc:
+        except (
+            httpx.HTTPError,
+            KeyError,
+            IndexError,
+            ValueError,
+            TypeError,
+        ) as exc:
             raise InferenceError(
                 "Échec de la communication avec le serveur vLLM."
             ) from exc

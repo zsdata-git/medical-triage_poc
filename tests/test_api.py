@@ -1,4 +1,9 @@
 """Tests automatisés de l'API de triage médical."""
+import asyncio
+import httpx
+
+from src.api.config import format_prompt
+from src.api.inference import VLLMClient
 
 import json
 
@@ -312,3 +317,49 @@ def test_audit_logging(client, monkeypatch):
     assert events[0]["schema_valid"] is True
     assert events[0]["request_id"] == response.headers["X-Request-ID"]
     assert "instruction" not in events[0]
+
+# 13. Communication HTTP avec vLLM
+
+def test_vllm_completion_request(monkeypatch):
+    client = VLLMClient()
+    client.base_url = "http://localhost:8003/v1"
+    client.model = "medical-triage"
+    client.api_key = "test-vllm-key"
+
+    instruction = "Situation clinique fictive."
+
+    def mock_handler(request):
+        payload = json.loads(request.content)
+
+        assert request.method == "POST"
+        assert request.url.path == "/v1/completions"
+        assert payload["model"] == "medical-triage"
+        assert payload["prompt"] == format_prompt(instruction)
+        assert payload["temperature"] == 0.0
+        assert payload["max_tokens"] == 512
+        assert "messages" not in payload
+        assert request.headers["Authorization"] == "Bearer test-vllm-key"
+
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {"text": json.dumps(VALID_RESPONSE)}
+                ]
+            },
+        )
+
+    transport = httpx.MockTransport(mock_handler)
+    original_client = httpx.AsyncClient
+
+    def mock_async_client(*args, **kwargs):
+        kwargs["transport"] = transport
+        return original_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", mock_async_client)
+
+    result = asyncio.run(
+        client.generate(instruction, language="fr")
+    )
+
+    assert json.loads(result) == VALID_RESPONSE
