@@ -5,6 +5,7 @@ import secrets
 import time
 from uuid import uuid4
 
+from fastapi import Request
 from fastapi import Depends, FastAPI, HTTPException, Response, Security
 from fastapi.security import APIKeyHeader
 from pydantic import ValidationError
@@ -31,6 +32,38 @@ app = FastAPI(
 )
 
 inference_client = VLLMClient()
+
+@app.middleware("http")
+async def log_rejected_requests(request: Request, call_next):
+    """Journalise les requêtes de triage rejetées avant l'inférence."""
+
+    start = time.perf_counter()
+    response = await call_next(request)
+
+    if (
+        request.url.path == "/triage"
+        and request.method == "POST"
+        and response.status_code in (401, 422)
+    ):
+        request_id = str(uuid4())
+
+        error_types = {
+            401: "authentication_error",
+            422: "request_validation_error",
+        }
+
+        log_interaction(
+            request_id=request_id,
+            model=inference_client.model,
+            language="unknown",
+            status="error",
+            latency_seconds=time.perf_counter() - start,
+            error_type=error_types[response.status_code],
+        )
+
+        response.headers["X-Request-ID"] = request_id
+
+    return response
 
 api_key_header = APIKeyHeader(
     name="X-API-Key",
@@ -197,7 +230,7 @@ async def triage(
     # Ne pas prolonger le questionnaire en cas d'urgence maximale.
     if result.niveau_urgence == "maximale":
         result.questions_complementaires = []
-        
+
     log_interaction(
         request_id=request_id,
         model=inference_client.model,
