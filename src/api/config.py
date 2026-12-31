@@ -17,7 +17,7 @@ API_VERSION = "1.0.0"
 # Serveur d'inférence vLLM
 VLLM_BASE_URL = os.getenv(
     "VLLM_BASE_URL",
-    "http://localhost:8001/v1",
+    "http://127.0.0.1:8003/v1",
 ).rstrip("/")
 
 VLLM_API_KEY = os.getenv("VLLM_API_KEY", "")
