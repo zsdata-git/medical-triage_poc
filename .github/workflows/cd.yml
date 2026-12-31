@@ -1,0 +1,107 @@
+name: Medical Triage API - CD
+
+on:
+  workflow_run:
+    workflows: ["Medical Triage API - CI"]
+    types: [completed]
+    branches: [main]
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runpod-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    env:
+      RUNPOD_HOST: ${{ vars.RUNPOD_SSH_HOST }}
+      RUNPOD_PORT: ${{ vars.RUNPOD_SSH_PORT }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install API dependencies
+        run: |
+          pip install -r requirements-api.txt
+          pip install pytest
+
+      - name: Run tests before deployment
+        run: python -m pytest tests/test_api.py -v
+
+      - name: Configure SSH
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.RUNPOD_SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.RUNPOD_SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/runpod_deploy
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          chmod 600 ~/.ssh/runpod_deploy
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Test SSH connection
+        run: |
+          ssh -i ~/.ssh/runpod_deploy \
+            -p "$RUNPOD_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=15 \
+            root@"$RUNPOD_HOST" \
+            "echo 'SSH connection successful'"
+
+      - name: Prepare deployment archive
+        run: |
+          tar -czf /tmp/medical-triage-deployment.tar.gz \
+            src \
+            configs \
+            scripts/deployment \
+            requirements-api.txt \
+            Dockerfile \
+            .dockerignore
+
+      - name: Transfer deployment files
+        run: |
+          scp -i ~/.ssh/runpod_deploy \
+            -P "$RUNPOD_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            /tmp/medical-triage-deployment.tar.gz \
+            root@"$RUNPOD_HOST":/tmp/medical-triage-deployment.tar.gz
+
+      - name: Deploy application on RunPod
+        run: |
+          ssh -i ~/.ssh/runpod_deploy \
+            -p "$RUNPOD_PORT" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes \
+            root@"$RUNPOD_HOST" \
+            'cd /workspace/medical-triage-poc &&
+             tar -xzf /tmp/medical-triage-deployment.tar.gz &&
+             rm /tmp/medical-triage-deployment.tar.gz &&
+             bash scripts/deployment/deploy.sh'
+
+      - name: Confirm deployment
+        run: echo "Medical Triage API successfully deployed."

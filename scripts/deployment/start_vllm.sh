@@ -5,8 +5,17 @@ cd /workspace/medical-triage-poc
 
 export HF_HOME=/workspace/hf_cache
 
-read -rsp "Clé API vLLM : " VLLM_API_KEY
-echo
+if [ -z "${VLLM_API_KEY:-}" ]; then
+    read -rsp "Clé API vLLM : " VLLM_API_KEY
+    echo
+fi
+
+if [ -z "${VLLM_API_KEY:-}" ]; then
+    echo "Erreur : VLLM_API_KEY manquante." >&2
+    exit 1
+fi
+
+export VLLM_API_KEY
 
 exec /workspace/venv-vllm-legacy/bin/vllm serve \
     unsloth/Qwen3-1.7B-Base-unsloth-bnb-4bit \
