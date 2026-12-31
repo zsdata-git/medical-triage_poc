@@ -99,7 +99,7 @@ jobs:
             -o StrictHostKeyChecking=yes \
             root@"$RUNPOD_HOST" \
             'cd /workspace/medical-triage-poc &&
-             tar -xzf /tmp/medical-triage-deployment.tar.gz &&
+             tar --no-same-owner -xzf /tmp/medical-triage-deployment.tar.gz &&
              rm /tmp/medical-triage-deployment.tar.gz &&
              bash scripts/deployment/deploy.sh'
 
